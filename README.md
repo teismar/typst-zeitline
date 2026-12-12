@@ -10,22 +10,16 @@ A Typst package for plotting timelines.
 
 ## Installation
 
-Copy this package to your Typst packages directory or use it locally:
+Install and import from Typst Universe:
 
 ```typst
-#import "@local/zeitline:0.1.0": timeline
-```
-
-Or import directly:
-
-```typst
-#import "lib.typ": timeline
+#import "@preview/zeitline:0.2.0": timeline
 ```
 
 ## Usage
 
 ```typst
-#import "lib.typ": timeline
+#import "@preview/zeitline:0.2.0": timeline
 
 #let events = (
   (date: "Jan 1", desc: "First event description"),
@@ -45,7 +39,7 @@ Each event is a dictionary with:
 
 By default, the timeline centers the spine and alternates events on both sides (`side: "both"`). You can create single-sided timelines so descriptions can span the full container width:
 
-```typst
+```typst no-run
 // Left spine with events on the right (full width)
 #timeline(events, side: "left")
 
@@ -55,9 +49,9 @@ By default, the timeline centers the spine and alternates events on both sides (
 
 ## Justification
 
-You can control the text alignment of event descriptions using the justify argument. This is particularly useful for long descriptions to ensure they fill the row width cleanly while maintaining the vertical spine's connectivity.
+You can control the text alignment of event descriptions using the `justify` argument. This is particularly useful for long descriptions to ensure they fill the row width cleanly while maintaining the vertical spine's connectivity.
 
-```typst
+```typst no-run
 // For ragged edges (default)
 #timeline(events)
 
@@ -67,7 +61,9 @@ You can control the text alignment of event descriptions using the justify argum
 
 ## Theme Customization
 
-```typst
+You can override any subset of `default-theme` (`colors`, `sizes`, `spacing`) via the `theme` argument:
+
+```typst no-run
 #timeline(events, theme: (
   colors: (
     accent: rgb("#2980b9"),  // Blue instead of red
@@ -95,6 +91,7 @@ To run the tests (e.g., `repro.typ` or `custom_theme.typ`), you must run `typst 
 # Run from the project root
 typst compile --root . tests/repro.typ
 typst compile --root . tests/custom_theme.typ
+typst compile --root . tests/oneside.typ
 ```
 
 ## License

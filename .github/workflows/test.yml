@@ -31,3 +31,6 @@ jobs:
 
     - name: Compile justification.typ
       run: typst compile --root . tests/justification.typ
+
+    - name: Compile oneside.typ
+      run: typst compile --root . tests/oneside.typ
